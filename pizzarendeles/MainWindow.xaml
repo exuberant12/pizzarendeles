@@ -1,0 +1,26 @@
+﻿<Window x:Class="pizzarendeles.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pizzarendeles"
+        mc:Ignorable="d"
+        Title="Pizza Rendelés" Height="800" Width="1000">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="5">
+            <Label Content="Pizza méretek:" FontSize="20" FontWeight="Bold"/>
+            <StackPanel Orientation="Horizontal" x:Name="meret" HorizontalAlignment="Left" Margin="5">
+                <RadioButton Content="27cm" GroupName="meretek" Margin="5" Name="m27"/>
+                <RadioButton Content="32cm" GroupName="meretek" Margin="5" Name="m32" IsChecked="True"/>
+                <RadioButton Content="50cm" GroupName="meretek" Margin="5" Name="m50"/>
+            </StackPanel>
+            <Button Content="Hozzáadás" Margin="5" Width="100" Click="hozzaadas"/>
+        </StackPanel>
+        <DataGrid Grid.Column="1" x:Name="datagrid"/>
+    </Grid>
+</Window>
