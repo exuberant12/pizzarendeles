@@ -44,6 +44,12 @@ namespace pizzarendeles
                 tetel += "50 cm-es pizza, ";
             else
                 tetel += "Nincs méret kiválasztva, ";
+            tetel += " " + alap.Text + " alap";
+            if(sajt.IsChecked == true)
+                tetel += "extra sajttal";
+
+            
+
             pizzak.Add(new Pizza(tetel));
 
             datagrid.ItemsSource = pizzak;

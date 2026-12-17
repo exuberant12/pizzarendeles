@@ -19,6 +19,13 @@
                 <RadioButton Content="32cm" GroupName="meretek" Margin="5" Name="m32" IsChecked="True"/>
                 <RadioButton Content="50cm" GroupName="meretek" Margin="5" Name="m50"/>
             </StackPanel>
+            <Label Content="Alap" FontSize="20" FontWeight="Bold"/>
+            <ComboBox x:Name="alap" SelectedIndex="0" Width="150" Margin="5">
+                <ComboBoxItem Content="paradicsomos"/>
+                <ComboBoxItem Content="tejfölös"/>
+            </ComboBox>
+            <Label Content="Feltételek:" FontSize="20" FontWeight="Bold"/>
+            <CheckBox Content="Sajt" Margin="5" x:Name="sajt"/>
             <Button Content="Hozzáadás" Margin="5" Width="100" Click="hozzaadas"/>
         </StackPanel>
         <DataGrid Grid.Column="1" x:Name="datagrid"/>
