@@ -13,21 +13,53 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Margin="5">
+            
             <Label Content="Pizza méretek:" FontSize="20" FontWeight="Bold"/>
+            
             <StackPanel Orientation="Horizontal" x:Name="meret" HorizontalAlignment="Left" Margin="5">
                 <RadioButton Content="27cm" GroupName="meretek" Margin="5" Name="m27"/>
                 <RadioButton Content="32cm" GroupName="meretek" Margin="5" Name="m32" IsChecked="True"/>
                 <RadioButton Content="50cm" GroupName="meretek" Margin="5" Name="m50"/>
             </StackPanel>
+            
+            <Separator Height="20"/>
+            
             <Label Content="Alap" FontSize="20" FontWeight="Bold"/>
+            
             <ComboBox x:Name="alap" SelectedIndex="0" Width="150" Margin="5">
                 <ComboBoxItem Content="paradicsomos"/>
                 <ComboBoxItem Content="tejfölös"/>
             </ComboBox>
+
+            <Separator Height="20"/>
+
             <Label Content="Feltételek:" FontSize="20" FontWeight="Bold"/>
+            
             <CheckBox Content="Sajt" Margin="5" x:Name="sajt"/>
-            <Button Content="Hozzáadás" Margin="5" Width="100" Click="hozzaadas"/>
+            <CheckBox Content="Kukorica" Margin="5" x:Name="kukorica"/>
+            <CheckBox Content="Kolbász" Margin="5" x:Name="kolbasz"/>
+            <CheckBox Content="Bab" Margin="5" x:Name="bab"/>
+            
+            <Separator Height="20"/>
+
+            <Label Content="Összegzés:" FontSize="20" FontWeight="Bold"/>
+
+            <Label Content="Név:" FontSize="15"/>
+            <TextBox Height="20" Width="200" HorizontalAlignment="Left" Margin="5,5,0,0"/>
+            <Label Content="Lakcím:" FontSize="15"/>
+            <TextBox Height="20" Width="200" HorizontalAlignment="Left" Margin="5,5,0,0"/>
+            <Label Content="Telefonszám:" FontSize="15"/>
+            <TextBox Height="20" Width="200" HorizontalAlignment="Left" Margin="5,5,0,0"/>
+            
+            <Button Content="Hozzáadás" Margin="0,20,0,0" Width="100" HorizontalAlignment="Center" Click="hozzaadas"/>
+            
+            
         </StackPanel>
-        <DataGrid Grid.Column="1" x:Name="datagrid"/>
+
+        <StackPanel Grid.Column="1">
+            <DataGrid Grid.Column="1" x:Name="datagrid" Height="700"/>
+            <Button Content="Rendeles leadása" Click="rendelesleadas" Width="150" Margin="5"/>
+        </StackPanel>
+        
     </Grid>
 </Window>

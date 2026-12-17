@@ -25,14 +25,22 @@ namespace pizzarendeles
         {
             public string Pizzaadatai { get; set; }
             public int Ár { get; set; }
+            public string Név { get; set; }
+            public string Lakcím { get; set; }
+            public int Telefonszám { get; set; }
 
-            public Pizza(string pizzaadatai,int ar )
+            public Pizza(string pizzaadatai,int ar, string Név, string Lakcím, int Telefonszám)
             {
                 Pizzaadatai = pizzaadatai;
                 this.Ár = ar;
+                Név = Név;
+                Lakcím = Lakcím;
+                Telefonszám = Telefonszám;
+
             }
         }
-        public List<Pizza> pizzak = new List<Pizza>(); 
+
+        public List<Pizza> pizzak = new List<Pizza>();
 
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
@@ -65,11 +73,33 @@ namespace pizzarendeles
                 tetel += "extra sajttal";
                 ar += 500;
             }
+            if (kukorica.IsChecked == true)
+            {
+                tetel += "extra kukoricával";
+                ar += 500;
+            }
+            if (kolbasz.IsChecked == true)
+            {
+                tetel += "extra kolbásszal";
+                ar += 500;
+            }
+            if (bab.IsChecked == true)
+            {
+                tetel += "extra babbal";
+                ar += 500;
+            }
 
 
-            pizzak.Add(new Pizza(tetel,ar));
+            pizzak.Add(new Pizza(tetel,ar,Név,Lakcím,Telefonszám));
 
             datagrid.ItemsSource = pizzak;
+            datagrid.Items.Refresh();
+        }
+
+        private void rendelesleadas(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Rendelés leadva!");
+            pizzak.Clear();
             datagrid.Items.Refresh();
         }
     }
